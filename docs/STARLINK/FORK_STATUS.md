@@ -38,7 +38,7 @@ Updated 2026-12-18:
 
 - Added a headless Lua regression suite at `examples/starlink-touch-demo/tests/test_game.lua`.
 - CI now validates Lua syntax, runs the gameplay regression suite, packages the game as a `.love` archive, and uploads the artifact.
-- Successful run: [GitHub Actions run 50297249710](https://github.com/remynopse-del/Love2Droid/actions/runs/50297249710).
+- Latest successful run: [GitHub Actions run 50297570226](https://github.com/remynopse-del/Love2Droid/actions/runs/50297570226).
 - Covered checks: score persistence, pause/timer behaviour, saved-score loading, and obstacle collision recovery.
 - The latest verified `.love` artifact was downloaded and its ZIP contents inspected. It contains root-level `conf.lua` and `main.lua`.
 - [Downloadable game package workflow](https://github.com/remynopse-del/Love2Droid/actions/runs/50297249710).
