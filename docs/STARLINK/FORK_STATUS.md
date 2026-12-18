@@ -30,9 +30,48 @@ A Starlink demo branch was created on the Love2Droid fork:
 
 The sample is a portrait-first LÖVE 12.0 touch game: steer a player, collect orbs, avoid barriers, score, pause, time out and restart. It uses source-only Lua and no external assets.
 
+## Latest validation and Android packaging work
+
+Updated 2026-12-18:
+
+### Love2Droid prototype
+
+- Added a headless Lua regression suite at `examples/starlink-touch-demo/tests/test_game.lua`.
+- CI now validates Lua syntax, runs the gameplay regression suite, packages the game as a `.love` archive, and uploads the artifact.
+- Successful run: [GitHub Actions run 50297249710](https://github.com/remynopse-del/Love2Droid/actions/runs/50297249710).
+- Covered checks: score persistence, pause/timer behaviour, saved-score loading, and obstacle collision recovery.
+- The latest verified `.love` artifact was downloaded and its ZIP contents inspected. It contains root-level `conf.lua` and `main.lua`.
+- [Downloadable game package workflow](https://github.com/remynopse-del/Love2Droid/actions/runs/50297249710).
+
+### Android APK packaging branch
+
+A separate implementation branch now exists on the `love-android` fork:
+
+- [starlink/android-apk](https://github.com/remynopse-del/love-android/tree/starlink/android-apk)
+- Embedded source: `app/src/embed/assets/main.lua` and `conf.lua`.
+- Prototype app ID: `org.starlink.touchrunner`.
+- Display name: `Starlink Touch Runner`; portrait orientation; version `0.1.0`.
+- CI workflow was extended to request `assembleEmbedNoRecordRelease` and upload the unsigned APK artifact.
+
+The fork's Actions API currently shows no workflow runs for this branch, so an APK build is **not yet confirmed**. The connected GitHub tools do not expose a workflow-dispatch action. If the branch remains without a run, enable Actions for the fork in GitHub and rerun the workflow.
+
+### Current Android toolchain audit
+
+The checked-in `love-android` Gradle configuration currently pins Gradle 9.6.0, Android Gradle Plugin 9.5.0, compile/target SDK 37, min SDK 24, NDK 30.0.16248370, CMake 3.21+, and ABIs `armeabi-v7a`, `arm64-v8a`, and `x86_64`. Upstream CI uses Java 17 and recursive submodules.
+
+**Upstream README discrepancy:** its quick-start still lists SDK API 34 and NDK 26.1.10909125. The checked-in Gradle configuration and CI workflow are newer; use those as the current source of truth pending an upstream README correction.
+
+### Remaining physical-device gates
+
+- Launch the `.love` package in Love2Droid and test on Android.
+- Obtain a successful embedded APK CI build, then inspect package metadata, signing state, permissions and ABIs.
+- Install and playtest the APK on a physical device, including pause/resume lifecycle and saved-score persistence.
+- Add sound and sprite animation after runtime stability is confirmed.
+- Continue separate compatibility evaluation of GDevelop, GDevelop examples and Pixelorama; do not mix their project formats into the LÖVE pipeline.
+
 ## Remaining gates
 
-- Run Lua syntax validation and import the sample into Love2Droid.
+- Import the already syntax- and regression-tested sample into Love2Droid.
 - Playtest touch coordinates, movement, collision, pause and restart on a physical Android device.
 - Export and install a game APK; verify package metadata, signature and ABI coverage.
 - Compare all five forks again before merging upstream changes; do not auto-sync or merge blindly.
